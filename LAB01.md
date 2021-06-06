@@ -73,7 +73,7 @@ fi
 ## Instructions to perform this lab (Part-2 add user)
 
 - Create a file eg. adduser.sh
-``bash
+```bash
 touch adduser.sh
 chmod +x adduser.sh
 ```
