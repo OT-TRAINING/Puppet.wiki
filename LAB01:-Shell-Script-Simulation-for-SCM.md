@@ -1,4 +1,4 @@
-# Lab 01
+# Lab 01: Shell Script Simulation for SCM
 
 ## What you will learn from this lab
 In this lab, we are going to simulate an SCM Tool using a Shell Script.
