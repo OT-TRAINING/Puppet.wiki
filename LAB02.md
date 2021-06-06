@@ -23,6 +23,6 @@ notify { 'greeting':
 puppet apply hello.pp
 ```
 
-![]()
+![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/hello.jpg)
 
 # Thank You
