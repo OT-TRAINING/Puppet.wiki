@@ -4,7 +4,7 @@
 In this lab, we are going to simulate an SCM Tool using a Shell Script.
 - Create a shell script that can install packages, create a user.
 - For packages use nginx as a package.
-- For username take `joe` as a user and create a home directory for same.
+- For username take `JOE` as a user and create a home directory for same.
 - Make this script idempotent, so whenever we execute this, it will check for the changes and if required, only it will make the change.
 
 **Bonus Lab:- Add the support to take multiple packages and users as argument.**
