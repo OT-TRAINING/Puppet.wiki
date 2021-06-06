@@ -68,7 +68,7 @@ fi
 ./installPackage.sh
 ```
 
-- ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/InstalledNginx.jpg)
+![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/InstalledNginx.jpg)
 
 ## Instructions to perform this lab (Part-2 add user)
 
@@ -94,7 +94,7 @@ fi
 bash adduser.sh
 ```
 
-- ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/addUser.jpg)
+![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/addUser.jpg)
 
 # Thank You
 
