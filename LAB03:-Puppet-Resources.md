@@ -1,4 +1,4 @@
-# Lab03
+# Lab 03: Puppet Resources
 
 ## In this lab, we will learn how we can use Puppet resources:
 
