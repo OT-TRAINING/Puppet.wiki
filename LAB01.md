@@ -96,6 +96,5 @@ bash adduser.sh
 
 - ![](images/addUser.jpg)
 
-
 # Thank You
 
