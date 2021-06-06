@@ -59,7 +59,11 @@ file { '/var/www/html/index.nginx-debian.html':
 ![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/image5.jpg)
 
 ### Create a /etc/hosts entry for your system IP and `foobar.com` and make sure you don't overwrite the content.
-- Create  puppet filei host.pp. Add below code.
+- Create  puppet file host.pp and Add below code.
+```bash
+touch host.pp
+```
+
 ```bash
 host { 'foo':
    name         => 'foobar.com', 
