@@ -1,4 +1,4 @@
-# Lab 2
+# Lab 02: Puppet Installation (Version 5) and "A Hello World" Task
 
 ## In this lab, we will install and configure Puppet on the system.
 - Install puppet5 on the system and verify the version.
