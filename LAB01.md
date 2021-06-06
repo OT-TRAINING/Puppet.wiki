@@ -61,14 +61,14 @@ fi
 ./installPackage.sh
 ```
 
-- ![](images/installingNignx.jpg)
+![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/installingNignx.jpg)
 
 - Run script once more to check installation
 ```bash
 ./installPackage.sh
 ```
 
-- ![](images/InstalledNginx.jpg)
+- ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/InstalledNginx.jpg)
 
 ## Instructions to perform this lab (Part-2 add user)
 
@@ -94,7 +94,7 @@ fi
 bash adduser.sh
 ```
 
-- ![](images/addUser.jpg)
+- ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/addUser.jpg)
 
 # Thank You
 
