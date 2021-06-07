@@ -1,4 +1,4 @@
-# Lab 04: Puppet Modules
+# Lab 04: Puppet Classes
 
 ## In this lab, We are going to learn the concepts of Puppet classes:
 
