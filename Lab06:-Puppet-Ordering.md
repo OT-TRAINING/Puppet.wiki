@@ -1,4 +1,4 @@
-# Lab06: Variables, Factors and Templates
+# Lab06: Puppet Ordering 
 
 ## In this lab, We are going to learn about Puppet ordering.
 
