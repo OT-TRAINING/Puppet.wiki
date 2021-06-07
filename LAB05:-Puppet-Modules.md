@@ -1,4 +1,4 @@
-# Lab 05: Puppet Ordering 
+# Lab 05:  Puppet Modules
 
 ## In this Lab, We are going to learn the concept of Puppet Modules.
 
