@@ -4,6 +4,25 @@
 - Install puppet5 on the system and verify the version.
 - Create a notify task which will print **`Hello, World!`**.
 
+### Part-1: Install puppet5 on the system and verify the version.
+
+<p> To install the puppet we need to follow the below steps: </p>
+
+```bash
+wget https://apt.puppetlabs.com/puppetlabs-release-pc1-trusty.deb
+sudo dpkg -i puppetlabs-release-pc1-trusty.deb
+sudo apt-get update
+```
+
+```bash
+sudo apt-get install puppet
+```
+
+**And to Check the Version Run below command.**
+```bash
+puppet --version
+```
+
 ### Part-2: Create a notify task which will print **`Hello, World!`**.
 
 - Create a file hello.pp
