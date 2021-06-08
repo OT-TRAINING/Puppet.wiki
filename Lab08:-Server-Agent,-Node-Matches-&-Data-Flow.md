@@ -1,0 +1,149 @@
+# Lab 08: Server-Agent, Node Matches & Data Flow
+
+## In this Lab, We are going to understand the concept of Server-Agent, Node Matching, and Data Flow.
+- Setup Server-Agent configuration on the 2 instances which have been shared with you.
+- Test the agent configuration to check certificate authentication.
+- List out all the certificates using the puppet command.
+- Execute user module on the newly added agent.
+- Create a new module to create a file in /tmp directory.
+- Add node matching condition for regex of the node name.
+
+**Bonus Lab:- Create an nginx module and execute it on the remote system.**
+
+### Setup Server-Agent configuration on the 2 instances which have been shared with you.
+
+- Open 8140 port of your instances
+
+### Installing Puppet Server
+
+- Edit `/etc/hosts` file and add Server IPs with DNS you want to provide to the Puppet Master and Client.
+```bash    
+sudo vim /etc/hosts
+```
+<p> Add the Server-IPs with DNS Names </p>
+
+```bash
+<puppet-master-ip>    puppetmaster puppet
+<puppet-client-ip>    puppetclient
+```
+
+- Run below command to enable repository
+```bash
+curl -O https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
+sudo dpkg -i puppetlabs-release-pc1-xenial.deb
+sudo apt-get update
+```
+
+- Install puppet server
+```bash
+sudo apt-get install puppetserver
+```
+
+- Edit `/etc/default/puppetserver` file and update below line to configure the memory.
+
+```bash 
+vim /etc/default/puppetserver
+```
+
+```bash
+JAVA_ARGS="-Xms3g -Xmx3g -XX:MaxPermSize=256m"
+```
+**NOTE: We need to comment out existing `"JAVA_ARGS"` row before adding above line.**
+
+- start puppetserver and check status
+```bash
+sudo systemctl start puppetserver
+sudo systemctl status puppetserver
+```
+
+###  Installing the Puppet Agent
+
+- Edit `/etc/hosts` file and add your Server-IP.
+```bash
+sudo vim /etc/hosts
+```
+```bash
+<puppet-master-ip>   puppet
+```
+
+- Run below command to Enable Repository
+```bash
+wget https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
+sudo dpkg -i puppetlabs-release-pc1-xenial.deb
+sudo apt-get update
+```
+
+- Install Puppet Agent
+```bash
+sudo apt-get install puppet-agent
+```
+
+- Start PuppetServer and Check Status
+```bash
+sudo systemctl start puppet
+sudo systemctl enable puppet
+```
+### Switch to puppet master
+
+- Get Cert List
+```bash
+sudo /opt/puppetlabs/bin/puppet cert list
+```
+
+- Sign Certs
+```bash
+sudo /opt/puppetlabs/bin/puppet cert sign puppetclient
+```
+
+### List out all the certificates using the puppet command
+```bash
+sudo /opt/puppetlabs/bin/puppet cert sign --all
+```
+
+### Create a New Module to create a File in `/tmp` Directory.
+
+- cat /etc/puppetlabs/puppet/puppet.conf and check codedir location
+```
+ eg. /etc/puppetlabs/code
+```
+
+- Edit `/etc/puppetlabs/code/environments/production/manifests/site.pp` File and Add code to add file and install Nginx.
+```bash
+sudo vim /etc/puppetlabs/code/environments/production/manifests/site.pp
+```
+
+```bash
+file {'/tmp/it_works.txt':                        # resource type file and filename
+    ensure  => present,                             # make sure it exists
+    mode    => '0644',                              # file permissions
+    content => "It works on ",  # Print the eth0 IP fact
+}
+
+package { 'nginx':
+    ensure => installed,
+}
+```
+
+- Use below command on your Puppet Agents.
+```bash
+puppet agent --test
+```
+
+- check for Changes on Puppet Agents
+
+### Execute user module on the newly added agent.
+
+- In similar way try to execute your user module as well
+
+### Add node matching condition for regex of the node name
+- Add notify in `site.pp` for all nodes starting with `"ip"` and print message `hello`.
+```bash
+node /ip*/ {
+   notify { "Hello": }
+}
+```
+
+- Again run Puppet Agent --test on Your Agent Server
+
+
+# Thank Your
