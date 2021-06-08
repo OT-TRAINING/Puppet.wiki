@@ -146,4 +146,4 @@ node /ip*/ {
 - Again run Puppet Agent --test on Your Agent Server
 
 
-# Thank Your
+# Thank You
