@@ -23,8 +23,8 @@ sudo vim /etc/hosts
 <p> Add the Server-IPs with DNS Names </p>
 
 ```bash
-<puppet-master-ip>    puppetmaster puppet
-<puppet-client-ip>    puppetclient
+<puppet-master-ip>    ip-172-31-9-151.us-west-2.compute.internal
+<puppet-client-ip>    ip-172-31-9-141.us-west-2.compute.internal
 ```
 
 - Run below command to enable repository
@@ -39,18 +39,18 @@ sudo apt-get update
 sudo apt-get install puppetserver
 ```
 
-- Edit `/etc/default/puppetserver` file and update below line to configure the memory.
+- Edit `/etc/default/puppetserver` file and update the below line to configure the memory.
 
 ```bash 
 vim /etc/default/puppetserver
 ```
 
 ```bash
-JAVA_ARGS="-Xms3g -Xmx3g -XX:MaxPermSize=256m"
+JAVA_ARGS="-Xms1g -Xmx1g -XX:MaxPermSize=256m"
 ```
-**NOTE: We need to comment out existing `"JAVA_ARGS"` row before adding above line.**
+**NOTE: We need to comment out the existing `"JAVA_ARGS"` row before adding the above line.**
 
-- start puppetserver and check status
+- start puppetserver and check the status
 ```bash
 sudo systemctl start puppetserver
 sudo systemctl status puppetserver
@@ -63,7 +63,7 @@ sudo systemctl status puppetserver
 sudo vim /etc/hosts
 ```
 ```bash
-<puppet-master-ip>   puppet
+<puppet-master-ip>   ip-172-31-9-151.us-west-2.compute.internal
 ```
 
 - Run below command to Enable Repository
