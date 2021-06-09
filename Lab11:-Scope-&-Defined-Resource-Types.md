@@ -66,8 +66,8 @@ file { "/home/${title}/.ssh/authorized_keys":
   }
 }
 
-users::sshuser { 'abc':
-    comment => "created by puppet",
+users::sshuser { 'opstree':
+    comment => "Created by Puppet",
 }         
 ```
 
