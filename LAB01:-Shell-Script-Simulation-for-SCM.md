@@ -58,14 +58,14 @@ fi
 
 - Run the script
 ```bash
-./installPackage.sh
+./installPackage.sh nginx
 ```
 
 ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/installingNignx.jpg)
 
 - Run script once more to check installation
 ```bash
-./installPackage.sh
+./installPackage.sh nginx
 ```
 
 ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/InstalledNginx.jpg)
