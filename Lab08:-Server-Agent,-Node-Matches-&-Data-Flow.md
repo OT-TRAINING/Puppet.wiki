@@ -66,6 +66,13 @@ sudo vim /etc/hosts
 <puppet-master-ip>   ip-172-31-9-151.us-west-2.compute.internal
 ```
 
+- Add the following setting in /etc/puppet/puppet.conf using fqdn value of the server.
+
+```ini
+[main]
+server = ip-172-31-9-151.us-west-2.compute.internal
+```
+
 - Run below command to Enable Repository
 ```bash
 wget https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
