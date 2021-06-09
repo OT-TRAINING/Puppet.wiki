@@ -9,6 +9,8 @@
     - Update the HTML page with content `Puppet Classes`.
     - Restart the nginx service
 
+**Bonus Lab:- Create a class to stop nginx service, remove the HTML file**
+
 ## Instructions to perform this Lab
 
 - Create a class, give it your name. Here you are defining a class
