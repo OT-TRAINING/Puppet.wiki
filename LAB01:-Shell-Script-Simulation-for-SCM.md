@@ -18,7 +18,7 @@ chmod +x installPackage.sh
 
 - Add script to check weather a package is present or not. You can do it using below script
 ```bash
-if ! which nginx > /dev/null 2>&1;
+if ! which $1 > /dev/null 2>&1;
 then
     echo  "Not Installed"
 else
@@ -40,7 +40,7 @@ fi
 
 - Combine both the scripts. And final script will look like below:
 ```bash
-if ! which nginx > /dev/null 2>&1;
+if ! which $1 > /dev/null 2>&1;
 then
     echo  "Installing $1"
     if [  -n "$(uname -a | grep Ubuntu)" ];
