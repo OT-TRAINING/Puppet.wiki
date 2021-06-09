@@ -45,8 +45,8 @@ then
     echo  "Installing $1"
     if [  -n "$(uname -a | grep Ubuntu)" ];
     then
-        sudo apt-get update && sudo apt-get upgrade
-        sudo apt-get install $1 
+        sudo apt-get update && sudo apt-get upgrade -y
+        sudo apt-get install $1 -y
     else
         sudo yum update
         sudo yum install $1
@@ -91,7 +91,7 @@ fi
 
 - Run to create user and check for existing user
 ```bash
-bash adduser.sh
+bash adduser.sh joe
 ```
 
 ![](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/addUser.jpg)
