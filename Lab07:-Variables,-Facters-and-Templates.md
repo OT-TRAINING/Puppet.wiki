@@ -5,8 +5,8 @@
 - Extend the module created by you guys and define a user name and group name as variables.
 - Apply the puppet to see if there is any change or not. Try to change the value of the variable and apply it again.
 - Create a module for Nginx installation and configuration.
-- Create a template for the index.html page of Nginx and substitute your name as a variable in it.
 - Use facters for OS family and add the fact-value in the HTML page.
+- Create a template for the index.html page of Nginx and substitute your name as a variable in it.
 
 **Bonus Lab:- Add IP and domain name entry in /etc/hosts using factors. Also, try to create a template for nginx.conf.**
 
@@ -48,7 +48,7 @@ sudo puppet apply --modulepath=~/puppet-lab/ createuser/examples/init.pp
 
 - Add more user and group by changing variable values
 
-### Create a Module for Nginx Installation and Configuration.
+### Create a Class for Nginx Installation and Configuration. (Facters)
 
 - Create a class, give it your name. Here you are defining a class
 ```bash
@@ -66,6 +66,39 @@ class nginx {
      content => $facts['os']['family'],
      }
   }
+```
+
+- Declare the class
+```bash
+class { 'nginx': 
+  }
+```
+
+### Create a Class for Nginx Installation and Configuration. (Templates)
+
+- Create a class, give it your name. Here you are defining a class
+```bash
+class nginx {
+  $nameofmine = 'Abhishek'
+  package { 'nginx':
+     ensure => present
+     }
+  service { 'nginx':
+     ensure => running,
+     require => Package['nginx'],
+     }
+  file { '/var/www/html/index.nginx-debian.html':
+     ensure  => present,
+     replace => true,
+     content => content => epp('dummy.html.epp'),,
+     }
+  }
+```
+
+- Inside the dummy.html.epp, add these lines
+
+```
+Welcome to <%= $::nameofmine %>
 ```
 
 - Declare the class
