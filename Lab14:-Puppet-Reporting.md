@@ -79,13 +79,13 @@ Again run the the below command and check on Agent Machine and check if logs fil
 sudo puppet agent -t
 ```
 
+![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/11.png)
+
 **On Master/Main Server**
 
 ```bash
 cd /opt/puppetlabs/server/data/puppetserver/reports
 ```
-
-
 ```bash
 cd <Agent-Alias-Name>
 ```
@@ -93,7 +93,7 @@ cd <Agent-Alias-Name>
 cat <Latest-LogFile.yaml>
 ```
 
-![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/11.png)
+![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/12.png)
 
 
 # Thank You
