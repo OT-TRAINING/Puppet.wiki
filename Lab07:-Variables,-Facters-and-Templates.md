@@ -90,15 +90,15 @@ class nginx {
   file { '/var/www/html/index.nginx-debian.html':
      ensure  => present,
      replace => true,
-     content => content => epp('dummy.html.epp'),,
+     content => epp('/tmp/dummy.html.epp'),
      }
   }
 ```
 
-- Inside the dummy.html.epp, add these lines
+- Inside the /tmp/dummy.html.epp, add these lines
 
 ```
-Welcome to <%= $::nameofmine %>
+Welcome to <%= $nginx::nameofmine %>
 ```
 
 - Declare the class
