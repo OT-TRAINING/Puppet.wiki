@@ -8,7 +8,7 @@
 - Use facters for OS family and add the fact-value in the HTML page.
 - Create a template for the index.html page of Nginx and substitute your name as a variable in it.
 
-**Bonus Lab:- Add IP and domain name entry in /etc/hosts using factors. Also, try to create a template for nginx.conf.**
+**Bonus Lab:- Add IP of the system and domain name entry in /etc/hosts using factors. Also, try to create a template for nginx.conf.**
 
 ### Extend the module created by you guys and define a user name and group name as variables.
 
