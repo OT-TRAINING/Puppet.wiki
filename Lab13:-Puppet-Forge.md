@@ -1,4 +1,4 @@
-# Lab 14: Puppet Forge
+# Lab 13: Puppet Forge
 
 In this lab, we are going to understand Puppet forge concepts.
 
