@@ -11,7 +11,7 @@
 
 - Install stdlib module, we will require it of file_line
 ```bash
-sudo module install puppetlabs-stdlib
+sudo puppet module install puppetlabs-stdlib
 ```
 
 - Create file.pp and add content
