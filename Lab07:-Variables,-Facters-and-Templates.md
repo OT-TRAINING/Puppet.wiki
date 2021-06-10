@@ -50,6 +50,26 @@ sudo puppet apply --modulepath=~/puppet-lab/ createuser/examples/init.pp
 
 ### Create a Module for Nginx Installation and Configuration.
 
-- We have already worked around Nginx using puppet. Try following tasks on your own.
+- Create a class, give it your name. Here you are defining a class
+```bash
+class nginx {
+  package { 'nginx':
+     ensure => present
+     }
+  service { 'nginx':
+     ensure => running,
+     require => Package['nginx'],
+     }
+  file { '/var/www/html/index.nginx-debian.html':
+     ensure  => present,
+     replace => true,
+     content => $facts['os']['family'],
+     }
+  }
+```
 
-# Thank You
+- Declare the class
+```bash
+class { 'nginx': 
+  }
+```
