@@ -66,11 +66,9 @@ Or Do
 curl localhost
 ```
 
-# Thank You
-
-
 ![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/7.png)
 
 
+# Thank You
 
 
