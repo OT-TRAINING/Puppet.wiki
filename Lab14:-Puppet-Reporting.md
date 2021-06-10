@@ -43,6 +43,8 @@ To check this you simply need to run below command on `Agent Machine` and value 
 ```bash
 puppet config print report
 ```
+![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/10.png)
+
 ### Now Make the updates in `puppet.conf` file and restart the puppet service.
 
 Now we can add How we want to store the logs by updating `puppet.conf` file.
@@ -68,7 +70,7 @@ Save and come out of file. And restart the puppet service.
 sudo systemctl restart puppet.service
 ```
 
-![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/10.png)
+![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/11.png)
 
 ### Again run `puppet agent -t` and check `/opt/puppetlabs/server/data/puppetserver/reports` directory if new log file is getting genrated and also observe the changes if there are any.
 
@@ -79,7 +81,7 @@ Again run the the below command and check on Agent Machine and check if logs fil
 sudo puppet agent -t
 ```
 
-![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/11.png)
+![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day03/13.png)
 
 **On Master/Main Server**
 
