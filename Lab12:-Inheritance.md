@@ -12,10 +12,10 @@ In this lab, we are going to understand the concept of Inheritance and Hiera.
 
 ### Create a module to install NTP on the system.
 
-First we need to create the Module with the name of `ntp`.
+First we need to create the Module with the name of `ntp_inherit`.
 
 ```bash
-puppet module generate ot-ntp      # Where ot is author name
+puppet module generate ot-ntp_inherit      # Where ot is author name
 ```
 - Create a class to install NTP server on the system.
 
@@ -29,7 +29,7 @@ We need to create `params.pp` file where we will keep our parameters.
 touch params.pp
 ```
 
-Now we need to update `init.pp` file so that we can call `param.pp` in out NTP class.
+Now we need to update `init.pp` file so that we can call `param.pp` in our`ntp_inherit` class.
 
 ```bash
 vim init.pp
@@ -38,12 +38,12 @@ vim init.pp
 And update the file with below code:
 
 ```bash
-class ntp (
-   $servers      = $ntp::params::servers,
-   $is_server    = $ntp::params::is_server,
-   $is_client    = $ntp::params::is_client,
-   $service_name = $ntp::params::service_name,
-) inherits ntp::params {
+class ntp_inherit (
+   $servers      = $ntp_inherit::params::servers,
+   $is_server    = $ntp_inherit::params::is_server,
+   $is_client    = $ntp_inherit::params::is_client,
+   $service_name = $ntp_inherit::params::service_name,
+) inherits ntp_inherit::params {
   $server_message = $is_server ? {
     true  => 'I am a server!!',
     false => 'I am NOT a server!!',
@@ -66,7 +66,7 @@ class ntp (
     group   => 'root',
     mode    => '0644',
     # content is an embedded Puppet template, so we call the epp() function
-    content => epp('/home/ubuntu/ntp/template/ntp.conf.epp'),
+    content => epp('/home/ubuntu/ntp_inherit/template/ntp.conf.epp'),
     notify  => Service[$service_name],
   }
   service { $service_name:
@@ -74,9 +74,6 @@ class ntp (
     enable    => true,
   }
 }
-
-class { 'ntp': 
-  }
 ```
 
 Now if you will see 8th row from the bottom we have mentioned one contect file path that is now present as of now so now we can add one on the same location where we have mentioned.
@@ -109,8 +106,9 @@ vim <moduleName>/manifests/params.pp
 And Paste the below text.
 
 ```bash
-class ntp::params {
-  $servers = $::datacenter ? {
+class ntp_inherit::params {
+  $datacenter = "west"
+  $servers = $datacenter ? {
     'east' => ['ntp-d.nist.gov', 'time-a-g.nist.gov', 'time-b-g.nist.gov'],
     'west' => ['time-a-b.nist.gov', 'time-b-b.nist.gov', 'ntp-c.colorado.edu'],
     default => undef,
@@ -147,16 +145,20 @@ class ntp::params {
 We have already added this code into our `params.pp` file but here We can see again what we have added for our knowledge.
 
 ```bash
-  $servers = $::datacenter ? {
+  $datacenter = "west"
+  $servers = $datacenter ? {
     'east' => ['ntp-d.nist.gov', 'time-a-g.nist.gov', 'time-b-g.nist.gov'],
     'west' => ['time-a-b.nist.gov', 'time-b-b.nist.gov', 'ntp-c.colorado.edu'],
     default => undef,
   }
+
 ```
-Now define the class as well or check if we have already defined.
 
 - Declare your Class, Call the module and test with datacenter=east
 
 ```bash
+sudo puppet apply --modulepath . <classiFile/init>.pp
+```
 
+# Thank You
 
