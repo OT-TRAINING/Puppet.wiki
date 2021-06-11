@@ -150,6 +150,8 @@ We have already added this code into our `params.pp` file but here We can see ag
     default => undef,
   }
 ```
+Now define the class as well.
+
 - Declare your Class, Call the module and test with datacenter=east
 
 ```bash
