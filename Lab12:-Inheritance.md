@@ -66,7 +66,7 @@ class ntp (
     group   => 'root',
     mode    => '0644',
     # content is an embedded Puppet template, so we call the epp() function
-    content => epp('ntp/ntp.conf.epp'),
+    content => epp('/home/ubuntu/ntp/template/ntp.conf.epp'),
     notify  => Service[$service_name],
   }
   service { $service_name:
@@ -79,11 +79,12 @@ class ntp (
 Now if you will see 8th row from the bottom we have mentioned one contect file path that is now present as of now so now we can add one on the same location where we have mentioned.
 
 ```bash
-touch <moduleName>/ntp.conf.epp
+mkdir <moduleName>/template
+touch <moduleName>/template/ntp.conf.epp
 ```
 
 ```bash
-vim ntp.conf.epp
+vim <moduleName>/template/ntp.conf.epp
 ```
 And the below content.
 
@@ -100,7 +101,7 @@ server <%= $server %>
 Now update the `params.pp` file.
 
 ```bash
-vim params.pp
+vim <moduleName>/manifests/params.pp
 ```
 And Paste the below text.
 
