@@ -9,7 +9,7 @@
     - SSH Directory
     - Empty Authorize Key File
 
-**Bonus Lab:- Create a define Class for Nginx Configuration, Which will take Port, Path and Domain name as Input and Create a Nginx Config file in `/etc/nginx/sites-enabled/<SomeFile>`.
+**Bonus Lab:- Create a define Class for Nginx Configuration, Which will take Port, Path and Domain name as Input and Create a Nginx Config file in `/etc/nginx/sites-enabled/<SomeFile>`.**
 
 ## We are going to Create a Class Scope which will notify message for Class Scope and same thing for Node Scope and Local Scope.
 ```bash
