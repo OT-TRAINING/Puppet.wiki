@@ -50,7 +50,7 @@ puppet config print report
 Now we can add How we want to store the logs by updating `puppet.conf` file.
 
 ```bash
-cd /opt/puppet
+cd /etc/puppet
 ```
 ```bash
 sudo vim puppet.conf
