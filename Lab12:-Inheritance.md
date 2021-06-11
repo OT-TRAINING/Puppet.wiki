@@ -74,6 +74,9 @@ class ntp (
     enable    => true,
   }
 }
+
+class { 'ntp': 
+  }
 ```
 
 Now if you will see 8th row from the bottom we have mentioned one contect file path that is now present as of now so now we can add one on the same location where we have mentioned.
@@ -150,7 +153,7 @@ We have already added this code into our `params.pp` file but here We can see ag
     default => undef,
   }
 ```
-Now define the class as well.
+Now define the class as well or check if we have already defined.
 
 - Declare your Class, Call the module and test with datacenter=east
 
