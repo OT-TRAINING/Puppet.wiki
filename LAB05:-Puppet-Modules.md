@@ -13,9 +13,9 @@
 
 ### Create a directory structure for the module with <YOUR-NAME>.
 ```bash
-puppet module generate author-modulename
+puppet module generate author-module-name
 ```
-### Try to print the module-path using the puppet command.
+### Try to print the module path using the puppet command.
 ```bash
 puppet config print modulepath
 ```
@@ -43,8 +43,20 @@ class createuser {
 class { 'createuser': }
 ```
 
+Copy the module to the location of module storage.
+
+```shell
+sudo mv createuser /usr/share/puppet/modules
+```
+
+Verify the module
+
+```shell
+sudo puppet apply -e "include createuser"
+```
+
 ### Verify the changes on the system, if the users are created or not.
 
 ![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day01/lab05_image1.jpg)
 
-# Thanks You
+# Thank You
