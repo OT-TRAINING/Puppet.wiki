@@ -27,10 +27,10 @@ sudo vim /etc/hosts
 <puppet-client-ip>    ip-172-31-9-141.us-west-2.compute.internal
 ```
 
-- Run below command to enable repository
+- Run the below command to enable the repository
 ```bash
-curl -O https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
-sudo dpkg -i puppetlabs-release-pc1-xenial.deb
+curl -O https://apt.puppetlabs.com/puppet-release-bullseye.deb
+sudo dpkg -i puppet-release-bullseye.deb
 sudo apt-get update
 ```
 
