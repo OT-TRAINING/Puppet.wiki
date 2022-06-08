@@ -73,10 +73,10 @@ sudo vim /etc/hosts
 server = ip-172-31-9-151.us-west-2.compute.internal
 ```
 
-- Run below command to Enable Repository
+- Run the below command to Enable Repository
 ```bash
-wget https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
-sudo dpkg -i puppetlabs-release-pc1-xenial.deb
+curl -O https://apt.puppetlabs.com/puppet-release-bullseye.deb
+sudo dpkg -i puppet-release-bullseye.deb
 sudo apt-get update
 ```
 
