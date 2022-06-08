@@ -2,15 +2,15 @@
 
 ## In this lab, we will install and configure Puppet on the system.
 - Install puppet5 on the system and verify the version.
-- Create a notify task which will print **`Hello, World!`**.
+- Create a notify task that will print **`Hello, World!`**.
 
 ### Part-1: Install puppet5 on the system and verify the version.
 
 <p> To install the puppet we need to follow the below steps: </p>
 
 ```bash
-wget https://apt.puppetlabs.com/puppetlabs-release-pc1-trusty.deb
-sudo dpkg -i puppetlabs-release-pc1-trusty.deb
+wget https://apt.puppetlabs.com/puppet-release-bullseye.deb
+sudo dpkg -i puppet-release-bullseye.deb
 sudo apt-get update
 ```
 
