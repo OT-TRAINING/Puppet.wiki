@@ -16,7 +16,7 @@
 puppet module generate author-modulename --skip-interview
 ```
 
-**Note:- Ignore the errors***
+**Note:- Ignore the errors**
 
 ### Try to print the module path using the puppet command.
 ```bash
