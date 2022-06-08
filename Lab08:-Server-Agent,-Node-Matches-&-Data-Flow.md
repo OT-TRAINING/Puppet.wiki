@@ -66,13 +66,6 @@ sudo vim /etc/hosts
 <puppet-master-ip>   ip-172-31-9-151.us-west-2.compute.internal puppet
 ```
 
-- Add the following setting in /etc/puppet/puppet.conf and /etc/puppetlabs/puppet/puppet.conf using fqdn value of the server.
-
-```ini
-[main]
-server = ip-172-31-9-151.us-west-2.compute.internal
-```
-
 - Run the below command to Enable Repository
 ```bash
 curl -O https://apt.puppetlabs.com/puppet-release-bullseye.deb
@@ -83,6 +76,13 @@ sudo apt-get update
 - Install Puppet Agent
 ```bash
 sudo apt-get install puppet-agent
+```
+
+- Add the following setting in /etc/puppet/puppet.conf and /etc/puppetlabs/puppet/puppet.conf using fqdn value of the server.
+
+```ini
+[main]
+server = ip-172-31-9-151.us-west-2.compute.internal
 ```
 
 - Start PuppetServer and Check Status
