@@ -94,17 +94,12 @@ sudo systemctl enable puppet
 
 - Get Cert List
 ```bash
-sudo /opt/puppetlabs/bin/puppet cert list
-```
-
-- Sign Certs
-```bash
-sudo /opt/puppetlabs/bin/puppet cert sign puppetclient
+sudo /opt/puppetlabs/bin/puppetserver ca list
 ```
 
 ### List out all the certificates using the puppet command
 ```bash
-sudo /opt/puppetlabs/bin/puppet cert sign --all
+sudo /opt/puppetlabs/bin/puppetserver ca sign --all
 ```
 
 ### Create a New Module to create a File in `/tmp` Directory.
@@ -133,7 +128,8 @@ package { 'nginx':
 
 - Use below command on your Puppet Agents.
 ```bash
-puppet agent --test
+sudo su
+/opt/puppetlabs/bin/puppet agent --test
 ```
 
 - check for Changes on Puppet Agents
