@@ -39,10 +39,10 @@ sudo apt-get update
 sudo apt-get install puppetserver
 ```
 
-- Edit `/etc/default/puppetserver` file and update the below line to configure the memory.
+- Edit the `/etc/default/puppetserver` file and update the below line to configure the memory.
 
 ```bash 
-vim /etc/default/puppetserver
+sudo vim /etc/default/puppetserver
 ```
 
 ```bash
