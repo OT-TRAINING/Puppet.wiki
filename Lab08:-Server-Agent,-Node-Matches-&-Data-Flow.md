@@ -23,7 +23,7 @@ sudo vim /etc/hosts
 <p> Add the Server-IPs with DNS Names </p>
 
 ```bash
-<puppet-master-ip>    ip-172-31-9-151.us-west-2.compute.internal
+<puppet-master-ip>    ip-172-31-9-151.us-west-2.compute.internal puppet
 <puppet-client-ip>    ip-172-31-9-141.us-west-2.compute.internal
 ```
 
@@ -63,10 +63,10 @@ sudo systemctl status puppetserver
 sudo vim /etc/hosts
 ```
 ```bash
-<puppet-master-ip>   ip-172-31-9-151.us-west-2.compute.internal
+<puppet-master-ip>   ip-172-31-9-151.us-west-2.compute.internal puppet
 ```
 
-- Add the following setting in /etc/puppet/puppet.conf using fqdn value of the server.
+- Add the following setting in /etc/puppet/puppet.conf and /etc/puppetlabs/puppet/puppet.conf using fqdn value of the server.
 
 ```ini
 [main]
