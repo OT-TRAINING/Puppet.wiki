@@ -40,17 +40,17 @@ class { createuser:
 
 ### Apply the puppet to see if there is any change or not. Try to change the value of the variable and apply it again.
 ```bash
-sudo puppet apply --modulepath=~/puppet-lab/ createuser/examples/init.pp 
+sudo puppet apply /usr/share/puppet/modules/createuser/examples/init.pp
 ```
-- Cross check creation of group and user
+- Cross-check creation of group and user
 
 ![Output](https://github.com/OT-TRAINING/Puppet/blob/images/images/day02/lab7_1.jpg)
 
-- Add more user and group by changing variable values
+- Add more users and groups by changing variable values
 
 ### Create a Class for Nginx Installation and Configuration. (Facters)
 
-- Create a class, give it your name. Here you are defining a class
+- Create a class, and give it your name. Here you are defining a class
 ```bash
 class nginx {
   package { 'nginx':
