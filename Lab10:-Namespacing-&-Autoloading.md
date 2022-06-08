@@ -8,6 +8,15 @@
 - Use Namespacing to create a wrapper class and include it.
 
 ## Generate a module using puppet module generate command.
+
+Install pdk(Puppet development kit) on the system.
+
+```bash
+wget https://apt.puppetlabs.com/pool/bullseye/puppet-tools/p/pdk/pdk_2.5.0.0-1bullseye_amd64.deb
+sudo dpkg -i pdk_2.5.0.0-1bullseye_amd64.deb
+sudo apt-get update
+```
+
 ```bash
 puppet module generate ar-namespacing
 ```
