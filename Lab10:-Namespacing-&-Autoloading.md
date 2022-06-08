@@ -24,7 +24,7 @@ mv namespacing modules
 ```
 ## Create a class to Install Nginx.
 
-- Create /modules/namespacing/manifests/installnginx.pp file and write Class inside it
+- Create modules/namespacing/manifests/installnginx.pp file and write Class inside it
 ```bash
 class namespacing::installnginx {
 package { 'nginx':
