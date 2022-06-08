@@ -13,8 +13,11 @@
 
 ### Create a directory structure for the module with <YOUR-NAME>.
 ```bash
-puppet module generate author-modulename
+puppet module generate author-modulename --skip-interview
 ```
+
+**Note:- Ignore the errors***
+
 ### Try to print the module path using the puppet command.
 ```bash
 puppet config print modulepath
