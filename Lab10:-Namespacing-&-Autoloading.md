@@ -48,9 +48,15 @@ class namespacing {
 }
 ```
 
+- Content of initializing.pp will be like this:-
+
+```pp
+include namespacing
+```
+
 - Run Module using Command
 ```bash
-puppet apply --modulepath=<module-path namespacing/examples/init.pp
+sudo /opt/puppetlabs/bin/puppet apply --modulepath=modules/ initializing.pp
 ```
 
 # Thank You
