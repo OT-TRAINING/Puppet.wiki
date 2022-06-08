@@ -18,11 +18,13 @@ sudo apt-get update
 ```
 
 ```bash
-puppet module generate ar-namespacing
+pdk new module namespacing
+mkdir modules
+mv namespacing modules
 ```
 ## Create a class to Install Nginx.
 
-- Create manifests/installnginx.pp file and write Class inside it
+- Create /modules/namespacing/manifests/installnginx.pp file and write Class inside it
 ```bash
 class namespacing::installnginx {
 package { 'nginx':
@@ -30,7 +32,7 @@ package { 'nginx':
     }
 }
 ```
-## Create Other two Class in Similar Manner .
+## Create Other two Classes in Similar Manner.
 
 ## Use Namespacing to create a Wrapper Class and Include it.
 
