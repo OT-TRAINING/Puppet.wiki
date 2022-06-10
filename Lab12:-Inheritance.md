@@ -15,7 +15,7 @@ In this lab, we are going to understand the concept of Inheritance and Hiera.
 First we need to create the Module with the name of `ntp_inherit`.
 
 ```bash
-puppet module generate ot-ntp_inherit      # Where ot is author name
+puppet module generate ot-ntp_inherit --skip-interview     # Where ot is author name
 ```
 - Create a class to install NTP server on the system.
 
